@@ -11,6 +11,7 @@ use App\Http\Controllers\PedidoController;
 use App\Http\Controllers\VentaController;
 use App\Http\Controllers\DetallePedidoController;
 use App\Http\Controllers\PersonaController;
+use App\Http\Controllers\UsuarioController; // ✅ AGREGADO
 
 // ------------------------------
 // RUTAS CLIENTES
@@ -51,6 +52,16 @@ Route::get('personas/{id}', [PersonaController::class, 'show']);
 Route::put('personas/{id}', [PersonaController::class, 'update']);
 Route::patch('personas/{id}', [PersonaController::class, 'update']);
 Route::delete('personas/{id}', [PersonaController::class, 'destroy']);
+
+// ------------------------------
+// ✅ RUTAS USUARIOS AGREGADAS
+// ------------------------------
+Route::get('usuarios', [UsuarioController::class, 'index']);
+Route::post('usuarios', [UsuarioController::class, 'store']);
+Route::get('usuarios/{id}', [UsuarioController::class, 'show']);
+Route::put('usuarios/{id}', [UsuarioController::class, 'update']);
+Route::patch('usuarios/{id}', [UsuarioController::class, 'update']);
+Route::delete('usuarios/{id}', [UsuarioController::class, 'destroy']);
 
 // ------------------------------
 // RUTAS PEDIDOS

@@ -13,7 +13,7 @@ class PedidoController extends Controller
     public function index()
     {
         try {
-            $datos = Pedido::with('cliente', 'empleado')->get(); // Suponiendo que tienes relaciones en tu modelo Pedido
+            $datos = Pedido::all(); 
             return response()->json(['success' => true, 'data' => $datos], 200);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
